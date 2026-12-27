@@ -8,7 +8,7 @@ import fs from 'fs'
 import util from 'util'
 import childProcess from 'node:child_process'
 
-import { app, BrowserWindow, Menu, MenuItem, ipcMain, shell } from 'electron'
+import { app, BrowserWindow, Menu, MenuItem, ipcMain, shell, dialog, screen } from 'electron'
 import { quote } from 'shell-quote'
 
 const __filename = url.fileURLToPath(import.meta.url);
@@ -609,8 +609,7 @@ export default {
         pure: true,
         asyncFn: true,
         fn: function (win, popts, sys) {
-            const opts = Object.assing({}, popts)
-            opts.properties.push('openFile')
+            const opts = { ...popts, properties: [...(popts?.properties ?? []), 'openFile'] }
             return dialog.showOpenDialog(win, opts)
         }
     },
@@ -620,8 +619,7 @@ export default {
         pure: true,
         asyncFn: true,
         fn: function (win, popts, sys) {
-            const opts = Object.assing({}, popts)
-            opts.properties.push('openDirectory')
+            const opts = { ...popts, properties: [...(popts?.properties ?? []), 'openDirectory'] }
             return dialog.showOpenDialog(win, opts)
         }
     },
